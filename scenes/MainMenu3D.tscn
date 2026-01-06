@@ -1,0 +1,159 @@
+[gd_scene load_steps=15 format=3 uid="uid://dk46jpj3go6dc"]
+
+[ext_resource type="Script" uid="uid://buo5b7dycwat0" path="res://scenes/main_menu.gd" id="1_menu"]
+[ext_resource type="PackedScene" uid="uid://dm4xohm0tlsd2" path="res://scenes/PlayerBike.tscn" id="2_bike"]
+[ext_resource type="PackedScene" uid="uid://ddxjig3j6g2jw" path="res://scenes/EnemyBull.tscn" id="3_bull"]
+[ext_resource type="PackedScene" path="res://scenes/Cloud.tscn" id="4_cloud"]
+[ext_resource type="Material" uid="uid://c2jn2gsmfwkwy" path="res://resources/FloorGridMat.tres" id="5_floor"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_soft"]
+sky_top_color = Color(0.4, 0.6, 0.9, 1)
+sky_horizon_color = Color(0.9, 0.9, 0.9, 1)
+ground_bottom_color = Color(0.8, 0.8, 0.8, 1)
+ground_horizon_color = Color(0.9, 0.9, 0.9, 1)
+
+[sub_resource type="Sky" id="Sky_cozy"]
+sky_material = SubResource("ProceduralSkyMaterial_soft")
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 2
+sky = SubResource("Sky_cozy")
+tonemap_mode = 2
+ssao_enabled = true
+glow_enabled = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+size = Vector3(500, 1, 500)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+bg_color = Color(0.5, 0.7, 1, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0.4, 0.6, 0.9, 0.4)
+shadow_size = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
+bg_color = Color(0.4, 0.6, 0.9, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="Theme" id="Theme_menu"]
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/font_sizes/font_size = 32
+Button/styles/hover = SubResource("StyleBoxFlat_btn_hover")
+Button/styles/normal = SubResource("StyleBoxFlat_btn_normal")
+
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+font_size = 86
+outline_size = 20
+outline_color = Color(0.4, 0.6, 0.9, 1)
+shadow_size = 20
+shadow_color = Color(0, 0, 0, 0.2)
+shadow_offset = Vector2(5, 5)
+
+[sub_resource type="LabelSettings" id="LabelSettings_subtitle"]
+font_size = 32
+font_color = Color(0.95, 0.9, 0.6, 1)
+outline_size = 4
+outline_color = Color(0.4, 0.3, 0.1, 1)
+shadow_size = 8
+shadow_color = Color(0, 0, 0, 0.2)
+
+[node name="MainMenu3D" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_main")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.707107, -0.5, 0.5, 0, 0.707107, 0.707107, -0.707107, -0.5, 0.5, 0, 30, 0)
+light_color = Color(1, 0.95, 0.9, 1)
+shadow_enabled = true
+shadow_blur = 2.0
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("BoxMesh_floor")
+surface_material_override/0 = ExtResource("5_floor")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.866025, 0.17101, -0.469846, 0, 0.939693, 0.34202, 0.5, -0.296198, 0.813797, -3.5, 2.5, 6)
+
+[node name="Decor" type="Node3D" parent="."]
+
+[node name="PlayerBike" parent="Decor" instance=ExtResource("2_bike")]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, 0, 0.8, 0)
+
+[node name="EnemyBull" parent="Decor" instance=ExtResource("3_bull")]
+transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, 4, 1.05, -2)
+intellect_type = 1
+
+[node name="Cloud" parent="Decor" instance=ExtResource("4_cloud")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 15, -20)
+
+[node name="UI" type="CanvasLayer" parent="."]
+script = ExtResource("1_menu")
+
+[node name="UIContainer" type="VBoxContainer" parent="UI"]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 50.0
+offset_top = -200.0
+offset_right = 500.0
+offset_bottom = 200.0
+grow_vertical = 2
+theme = SubResource("Theme_menu")
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="TitleGroup" type="VBoxContainer" parent="UI/UIContainer"]
+layout_mode = 2
+theme_override_constants/separation = -10
+
+[node name="Title" type="Label" parent="UI/UIContainer/TitleGroup"]
+layout_mode = 2
+text = "FENCE DRAGGER"
+label_settings = SubResource("LabelSettings_title")
+
+[node name="Subtitle" type="Label" parent="UI/UIContainer/TitleGroup"]
+layout_mode = 2
+text = "COZY EDITION"
+label_settings = SubResource("LabelSettings_subtitle")
+
+[node name="Spacer" type="Control" parent="UI/UIContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="SurvivalButton" type="Button" parent="UI/UIContainer"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+text = "SURVIVAL (WAVES)"
+
+[node name="ClassicButton" type="Button" parent="UI/UIContainer"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+text = "CLASSIC (ENDLESS)"
+
+[node name="QuitButton" type="Button" parent="UI/UIContainer"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+text = "EXIT"
+
+[connection signal="pressed" from="UI/UIContainer/SurvivalButton" to="UI" method="_on_survival_button_pressed"]
+[connection signal="pressed" from="UI/UIContainer/ClassicButton" to="UI" method="_on_classic_button_pressed"]
+[connection signal="pressed" from="UI/UIContainer/QuitButton" to="UI" method="_on_quit_button_pressed"]

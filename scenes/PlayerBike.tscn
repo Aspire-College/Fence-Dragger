@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://dm4xohm0tlsd2"]
+
+[ext_resource type="Script" uid="uid://cpq72y71bshl6" path="res://scripts/player_bike.gd" id="1_uobfm"]
+[ext_resource type="PackedScene" uid="uid://e7ym34joajml" path="res://assets/models/bike/Biker.glb" id="2_uobfm"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_uobfm"]
+height = 2.1021729
+
+[node name="PlayerBike" type="CharacterBody3D" groups=["Player"]]
+script = ExtResource("1_uobfm")
+max_speed = 40.0
+
+[node name="Visuals" parent="." instance=ExtResource("2_uobfm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.022892773, 0.6095733, -0.08242488)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.83775103, -2.3261866e-05, -0.00012663107, -0.00010582995, 0.012565506, -0.9999415, 2.0818698e-05, 0.99992484, 0.012565714, 0.018369319, 0.44410193, -0.07546725)
+shape = SubResource("CapsuleShape3D_uobfm")
+
+[node name="CameraPivot" type="Node3D" parent="."]
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.65862423, 0.75247204, 0, -0.75247204, 0.65862423, 0, 8.458911, 12.828758)
+
+[editable path="Visuals"]

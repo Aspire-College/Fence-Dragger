@@ -1,0 +1,89 @@
+[gd_scene load_steps=5 format=3 uid="uid://mainmenu"]
+
+[ext_resource type="Script" path="res://scenes/ui/main_menu.gd" id="1_script"]
+[ext_resource type="Theme" uid="uid://gametheme123" path="res://resources/GameTheme.tres" id="2_theme"]
+[ext_resource type="Script" path="res://scripts/ui/ui_bouncer.gd" id="3_bouncer"]
+[ext_resource type="Texture2D" uid="uid://logo123" path="res://assets/Fence Dragger Logo.webp" id="4_logo"]
+
+[ext_resource type="Texture2D" uid="uid://dy45qbbn2f0wu" path="res://assets/Menu BG.webp" id="2_bg"]
+
+[ext_resource type="Shader" path="res://resources/ScrollingBackground.gdshader" id="3_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bg"]
+shader = ExtResource("3_shader")
+shader_parameter/speed = 0.05
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Background" type="TextureRect" parent="."]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_bg")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Logo" type="TextureRect" parent="CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(500, 250)
+layout_mode = 2
+texture = ExtResource("4_logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StartBtn" type="Button" parent="CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(250, 80)
+layout_mode = 2
+theme_type_variation = &"ButtonGreen"
+theme_override_font_sizes/font_size = 32
+text = "START"
+
+[node name="UIBouncer" type="Node" parent="CenterContainer/VBoxContainer/StartBtn"]
+script = ExtResource("3_bouncer")
+
+[node name="OptionsBtn" type="Button" parent="CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(250, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "OPTIONS"
+
+[node name="UIBouncer" type="Node" parent="CenterContainer/VBoxContainer/OptionsBtn"]
+script = ExtResource("3_bouncer")
+
+[node name="QuitBtn" type="Button" parent="CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(250, 80)
+layout_mode = 2
+theme_type_variation = &"ButtonRed"
+theme_override_font_sizes/font_size = 32
+text = "QUIT"
+
+[node name="UIBouncer" type="Node" parent="CenterContainer/VBoxContainer/QuitBtn"]
+script = ExtResource("3_bouncer")
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/StartBtn" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/OptionsBtn" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/QuitBtn" to="." method="_on_quit_pressed"]

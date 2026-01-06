@@ -1,0 +1,102 @@
+[gd_scene load_steps=4 format=3 uid="uid://modeselect"]
+
+[ext_resource type="Script" path="res://scenes/ui/mode_select.gd" id="1_script"]
+[ext_resource type="Theme" uid="uid://gametheme123" path="res://resources/GameTheme.tres" id="2_theme"]
+[ext_resource type="Script" path="res://scripts/ui/ui_bouncer.gd" id="3_bouncer"]
+
+[ext_resource type="Texture2D" uid="uid://dy45qbbn2f0wu" path="res://assets/Menu BG.webp" id="2_bg"]
+
+[ext_resource type="Shader" path="res://resources/ScrollingBackground.gdshader" id="3_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bg"]
+shader = ExtResource("3_shader")
+shader_parameter/speed = 0.05
+
+[node name="ModeSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Background" type="TextureRect" parent="."]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_bg")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.2)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/outline_size = 8
+theme_override_constants/shadow_outline_size = 6
+theme_override_font_sizes/font_size = 64
+text = "SELECT MODE"
+horizontal_alignment = 1
+
+[node name="ClassicBtn" type="Button" parent="CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "CLASSIC MODE"
+
+[node name="UIBouncer" type="Node" parent="CenterContainer/VBoxContainer/ClassicBtn"]
+script = ExtResource("3_bouncer")
+
+[node name="SurvivalBtn" type="Button" parent="CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 2
+theme_type_variation = &"ButtonGreen"
+theme_override_font_sizes/font_size = 32
+text = "SURVIVAL CAMPAIGN"
+
+[node name="UIBouncer" type="Node" parent="CenterContainer/VBoxContainer/SurvivalBtn"]
+script = ExtResource("3_bouncer")
+
+[node name="BossBtn" type="Button" parent="CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 2
+theme_type_variation = &"ButtonRed"
+theme_override_font_sizes/font_size = 32
+text = "BOSS BATTLE"
+
+[node name="UIBouncer" type="Node" parent="CenterContainer/VBoxContainer/BossBtn"]
+script = ExtResource("3_bouncer")
+
+[node name="BackBtn" type="Button" parent="CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+text = "BACK TO MENU"
+
+[node name="UIBouncer" type="Node" parent="CenterContainer/VBoxContainer/BackBtn"]
+script = ExtResource("3_bouncer")
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/ClassicBtn" to="." method="_on_classic_btn_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/SurvivalBtn" to="." method="_on_survival_btn_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/BossBtn" to="." method="_on_boss_btn_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/BackBtn" to="." method="_on_back_pressed"]

@@ -1,0 +1,166 @@
+[gd_scene load_steps=23 format=3 uid="uid://udy1uvqutrkd"]
+
+[ext_resource type="PackedScene" uid="uid://dm4xohm0tlsd2" path="res://scenes/PlayerBike.tscn" id="1_b4j12"]
+[ext_resource type="Script" uid="uid://dqkuuhlpi8w57" path="res://scenes/game_world.gd" id="1_eb18a"]
+[ext_resource type="Script" uid="uid://caay0by238bm2" path="res://scripts/fence_manager.gd" id="2_hpeaq"]
+[ext_resource type="Shader" uid="uid://6dp2rv33dqk7" path="res://scenes/GameWorld.gdshader" id="4_2ifvn"]
+[ext_resource type="PackedScene" uid="uid://ddxjig3j6g2jw" path="res://scenes/EnemyBull.tscn" id="4_13lyd"]
+[ext_resource type="PackedScene" uid="uid://fa3hsb30qmig" path="res://scenes/MobileUI.tscn" id="5_5og86"]
+[ext_resource type="Script" uid="uid://bupi44ufoev17" path="res://scripts/pickup_manager.gd" id="6_manager"]
+[ext_resource type="PackedScene" path="res://scenes/BatteryPickup.tscn" id="7_battery"]
+[ext_resource type="Script" uid="uid://dg0ev35w6b2e8" path="res://scripts/wave_manager.gd" id="8_wave_mgr"]
+[ext_resource type="Material" uid="uid://labfloor001" path="res://resources/LabFloorMat.tres" id="10_labmat"]
+[ext_resource type="PackedScene" path="res://scenes/Rock.tscn" id="10_rock"]
+[ext_resource type="PackedScene" path="res://scenes/Cloud.tscn" id="11_cloud"]
+[ext_resource type="Material" uid="uid://c5s4xohm0tlsd" path="res://resources/GrassMaterial.tres" id="GrassMat"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hpeaq"]
+size = Vector3(250, 1, 250)
+
+[sub_resource type="BoxMesh" id="BoxMesh_eb18a"]
+size = Vector3(250, 1, 250)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_long"]
+size = Vector3(250, 10, 1)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_soft"]
+sky_top_color = Color(0.4, 0.6, 0.9, 1)
+sky_horizon_color = Color(0.9, 0.9, 0.9, 1)
+ground_bottom_color = Color(0.8, 0.8, 0.8, 1)
+ground_horizon_color = Color(0.9, 0.9, 0.9, 1)
+
+[sub_resource type="Sky" id="Sky_cozy"]
+sky_material = SubResource("ProceduralSkyMaterial_soft")
+
+[sub_resource type="Environment" id="Environment_rrjg7"]
+background_mode = 2
+sky = SubResource("Sky_cozy")
+tonemap_mode = 2
+ssao_enabled = true
+glow_enabled = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_2ifvn"]
+noise_type = 3
+frequency = 0.005
+domain_warp_enabled = true
+domain_warp_type = 2
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_g8ckf"]
+noise = SubResource("FastNoiseLite_2ifvn")
+seamless = true
+as_normal_map = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g8ckf"]
+render_priority = 0
+shader = ExtResource("4_2ifvn")
+shader_parameter/color = Color(0.4, 1, 0.7, 1)
+shader_parameter/speed = 1.0
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_g8ckf")
+
+[node name="GameWorld" type="Node3D"]
+script = ExtResource("1_eb18a")
+
+[node name="FloorClassic" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorClassic"]
+shape = SubResource("BoxShape3D_hpeaq")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FloorClassic"]
+mesh = SubResource("BoxMesh_eb18a")
+surface_material_override/0 = ExtResource("GrassMat")
+
+[node name="FloorSurvival" type="StaticBody3D" parent="."]
+visible = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorSurvival"]
+shape = SubResource("BoxShape3D_hpeaq")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FloorSurvival"]
+mesh = SubResource("BoxMesh_eb18a")
+surface_material_override/0 = ExtResource("10_labmat")
+
+[node name="ArenaBoundaries" type="StaticBody3D" parent="."]
+
+[node name="NorthWall" type="CollisionShape3D" parent="ArenaBoundaries"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -125)
+shape = SubResource("BoxShape3D_wall_long")
+
+[node name="SouthWall" type="CollisionShape3D" parent="ArenaBoundaries"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 125)
+shape = SubResource("BoxShape3D_wall_long")
+
+[node name="EastWall" type="CollisionShape3D" parent="ArenaBoundaries"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 125, 0, 0)
+shape = SubResource("BoxShape3D_wall_long")
+
+[node name="WestWall" type="CollisionShape3D" parent="ArenaBoundaries"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -125, 0, 0)
+shape = SubResource("BoxShape3D_wall_long")
+
+[node name="Obstacles" type="Node3D" parent="."]
+
+[node name="Rock1" parent="Obstacles" instance=ExtResource("10_rock")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 50, 2, 50)
+
+[node name="Rock2" parent="Obstacles" instance=ExtResource("10_rock")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -60, 1.5, 20)
+
+[node name="Rock3" parent="Obstacles" instance=ExtResource("10_rock")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 10, 2.5, -80)
+
+[node name="SkyDecor" type="Node3D" parent="."]
+
+[node name="Cloud1" parent="SkyDecor" instance=ExtResource("11_cloud")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100, 40, -50)
+
+[node name="Cloud2" parent="SkyDecor" instance=ExtResource("11_cloud")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 80, 50, 20)
+
+[node name="Cloud3" parent="SkyDecor" instance=ExtResource("11_cloud")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 35, 120)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.707107, -0.5, 0.5, 0, 0.707107, 0.707107, -0.707107, -0.5, 0.5, 0, 30, 0)
+light_color = Color(1, 0.95, 0.9, 1)
+shadow_enabled = true
+shadow_blur = 2.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_rrjg7")
+
+[node name="PlayerBike" parent="." instance=ExtResource("1_b4j12")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8043102, 0)
+
+[node name="FenceManager" type="Node3D" parent="."]
+script = ExtResource("2_hpeaq")
+
+[node name="FenceMesh" type="MeshInstance3D" parent="FenceManager"]
+material_override = SubResource("ShaderMaterial_g8ckf")
+
+[node name="SpawnPoints" type="Node3D" parent="."]
+
+[node name="Marker3D" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0.8, 30)
+
+[node name="Marker3D2" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0.8, 30)
+
+[node name="Marker3D3" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0.8, -30)
+
+[node name="Marker3D4" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0.8, -30)
+
+[node name="PickupManager" type="Node3D" parent="."]
+script = ExtResource("6_manager")
+battery_scene = ExtResource("7_battery")
+
+[node name="WaveManager" type="Node" parent="." node_paths=PackedStringArray("spawn_points_container")]
+script = ExtResource("8_wave_mgr")
+enemy_scene = ExtResource("4_13lyd")
+spawn_points_container = NodePath("../SpawnPoints")
+
+[node name="MobileUI" parent="." instance=ExtResource("5_5og86")]
+
+[connection signal="fence_point_added" from="PlayerBike" to="FenceManager" method="add_fence_point"]
+[connection signal="fence_started" from="PlayerBike" to="FenceManager" method="on_fence_started"]

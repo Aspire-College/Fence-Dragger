@@ -1,0 +1,148 @@
+[gd_scene load_steps=10 format=3 uid="uid://c8q4x5y7z9a1b"]
+
+[ext_resource type="Script" path="res://scenes/main_menu.gd" id="1_menu"]
+[ext_resource type="Shader" path="res://scenes/MenuBackground.gdshader" id="2_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bg"]
+shader = ExtResource("2_shader")
+shader_parameter/color_grid = Color(0, 0.890196, 1, 1)
+shader_parameter/color_bg = Color(0.0509804, 0.0509804, 0.101961, 1)
+shader_parameter/speed = 0.5
+
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+font_size = 86
+font_color = Color(1, 1, 1, 1)
+outline_size = 20
+outline_color = Color(0.4, 0.6, 0.9, 1)
+shadow_size = 20
+shadow_color = Color(0, 0, 0, 0.2)
+shadow_offset = Vector2(5, 5)
+
+[sub_resource type="LabelSettings" id="LabelSettings_subtitle"]
+font_size = 32
+font_color = Color(0.95, 0.9, 0.6, 1)
+outline_size = 4
+outline_color = Color(0.4, 0.3, 0.1, 1)
+shadow_size = 8
+shadow_color = Color(0, 0, 0, 0.2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
+bg_color = Color(0.4, 0.6, 0.9, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+bg_color = Color(0.5, 0.7, 1.0, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_size = 10
+shadow_color = Color(0.4, 0.6, 0.9, 0.4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_pressed"]
+bg_color = Color(0.3, 0.5, 0.8, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.9, 0.9, 0.9, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="Theme" id="Theme_menu"]
+Button/font_sizes/font_size = 32
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/styles/normal = SubResource("StyleBoxFlat_btn_normal")
+Button/styles/hover = SubResource("StyleBoxFlat_btn_hover")
+Button/styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_menu")
+script = ExtResource("1_menu")
+
+[node name="Background" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_bg")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.6, 0.8, 0.9, 1)
+
+[node name="UIContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -200.0
+offset_right = 250.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="TitleGroup" type="VBoxContainer" parent="UIContainer"]
+layout_mode = 2
+theme_override_constants/separation = -10
+
+[node name="Title" type="Label" parent="UIContainer/TitleGroup"]
+layout_mode = 2
+text = "FENCE DRAGGER"
+label_settings = SubResource("LabelSettings_title")
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="UIContainer/TitleGroup"]
+layout_mode = 2
+text = "COZY EDITION"
+label_settings = SubResource("LabelSettings_subtitle")
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="UIContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="SurvivalButton" type="Button" parent="UIContainer"]
+custom_minimum_size = Vector2(300, 80)
+layout_mode = 2
+text = "SURVIVAL (WAVES)"
+
+[node name="ClassicButton" type="Button" parent="UIContainer"]
+custom_minimum_size = Vector2(300, 80)
+layout_mode = 2
+text = "CLASSIC (ENDLESS)"
+
+[node name="QuitButton" type="Button" parent="UIContainer"]
+custom_minimum_size = Vector2(300, 80)
+layout_mode = 2
+text = "EXIT"
+
+[connection signal="pressed" from="UIContainer/SurvivalButton" to="." method="_on_survival_button_pressed"]
+[connection signal="pressed" from="UIContainer/ClassicButton" to="." method="_on_classic_button_pressed"]
+[connection signal="pressed" from="UIContainer/QuitButton" to="." method="_on_quit_button_pressed"]

@@ -1,0 +1,224 @@
+[gd_scene load_steps=8 format=3 uid="uid://stagepreviewpopup"]
+
+[ext_resource type="Script" path="res://scenes/ui/stage_preview_popup.gd" id="1_script"]
+[ext_resource type="Theme" uid="uid://gametheme123" path="res://resources/GameTheme.tres" id="2_theme"]
+[ext_resource type="Script" path="res://scripts/ui/ui_bouncer.gd" id="3_bouncer"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card_bg"]
+bg_color = Color(0.960784, 0.960784, 0.980392, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 12
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+shadow_color = Color(0, 0, 0, 0.2)
+shadow_size = 30
+shadow_offset = Vector2(0, 10)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_header"]
+bg_color = Color(0.180392, 0.8, 0.941176, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_image_frame"]
+bg_color = Color(0, 0, 0, 0.2)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_info_box"]
+bg_color = Color(0.901961, 0.941176, 0.960784, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.741176, 0.827451, 0.882353, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="StagePreviewPopup" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.8)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CardPanel" type="PanelContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(600, 750)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card_bg")
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/CardPanel"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="HeaderPanel" type="PanelContainer" parent="CenterContainer/CardPanel/VBox"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_header")
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/CardPanel/VBox/HeaderPanel"]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.2)
+theme_override_colors/font_outline_color = Color(0.121569, 0.54902, 0.647059, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 42
+text = "STAGE TITLE"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="BodyMargin" type="MarginContainer" parent="CenterContainer/CardPanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 32
+
+[node name="BodyVBox" type="VBoxContainer" parent="CenterContainer/CardPanel/VBox/BodyMargin"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="ImageFrame" type="PanelContainer" parent="CenterContainer/CardPanel/VBox/BodyMargin/BodyVBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_image_frame")
+
+[node name="PreviewImage" type="TextureRect" parent="CenterContainer/CardPanel/VBox/BodyMargin/BodyVBox/ImageFrame"]
+custom_minimum_size = Vector2(0, 280)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="InfoBox" type="PanelContainer" parent="CenterContainer/CardPanel/VBox/BodyMargin/BodyVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_info_box")
+
+[node name="InfoVBox" type="VBoxContainer" parent="CenterContainer/CardPanel/VBox/BodyMargin/BodyVBox/InfoBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="WaveInfoLabel" type="Label" parent="CenterContainer/CardPanel/VBox/BodyMargin/BodyVBox/InfoBox/InfoVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+theme_override_font_sizes/font_size = 20
+text = "Wave Info"
+horizontal_alignment = 1
+
+[node name="InstructionsLabel" type="RichTextLabel" parent="CenterContainer/CardPanel/VBox/BodyMargin/BodyVBox/InfoBox/InfoVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.301961, 0.301961, 0.301961, 1)
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "[center]Instructions go here...[/center]"
+
+[node name="Buttons" type="HBoxContainer" parent="CenterContainer/CardPanel/VBox/BodyMargin/BodyVBox"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="CancelButton" type="Button" parent="CenterContainer/CardPanel/VBox/BodyMargin/BodyVBox/Buttons"]
+custom_minimum_size = Vector2(140, 80)
+layout_mode = 2
+theme_type_variation = &"ButtonRed"
+theme_override_font_sizes/font_size = 24
+text = "CANCEL"
+
+[node name="UIBouncer" type="Node" parent="CenterContainer/CardPanel/VBox/BodyMargin/BodyVBox/Buttons/CancelButton"]
+script = ExtResource("3_bouncer")
+
+[node name="PlayButtonContainer" type="Control" parent="CenterContainer/CardPanel/VBox/BodyMargin/BodyVBox/Buttons"]
+custom_minimum_size = Vector2(280, 100)
+layout_mode = 2
+
+[node name="PlayButton" type="Button" parent="CenterContainer/CardPanel/VBox/BodyMargin/BodyVBox/Buttons/PlayButtonContainer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ButtonGreen"
+theme_override_font_sizes/font_size = 48
+text = "PLAY"
+
+[node name="UIBouncer" type="Node" parent="CenterContainer/CardPanel/VBox/BodyMargin/BodyVBox/Buttons/PlayButtonContainer/PlayButton"]
+script = ExtResource("3_bouncer")
+
+[node name="LockOverlay" type="ColorRect" parent="CenterContainer/CardPanel/VBox/BodyMargin/BodyVBox/Buttons/PlayButtonContainer"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.1, 0.1, 0.1, 0.8)
+
+[node name="Icon" type="Label" parent="CenterContainer/CardPanel/VBox/BodyMargin/BodyVBox/Buttons/PlayButtonContainer/LockOverlay"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -30.0
+offset_right = 20.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+text = "🔒"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LockReasonLabel" type="Label" parent="CenterContainer/CardPanel/VBox/BodyMargin/BodyVBox"]
+visible = false
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.2, 0.2, 1)
+theme_override_font_sizes/font_size = 18
+text = "Complete previous stage to unlock."
+horizontal_alignment = 1
+autowrap_mode = 2

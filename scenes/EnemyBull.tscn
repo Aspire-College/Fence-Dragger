@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://ddxjig3j6g2jw"]
+
+[ext_resource type="Script" uid="uid://b6qkoiclg76ln" path="res://scenes/enemy_bull.gd" id="1_rj447"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_bull"]
+height = 1.0
+
+[node name="Enemy Bull" type="CharacterBody3D" groups=["Enemies"]]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_rj447")
+intellect_type = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("CylinderShape3D_bull")
+debug_color = Color(0.9372549, 0.10980392, 0.21960784, 1)

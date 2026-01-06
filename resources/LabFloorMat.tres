@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://labfloor001"]
+
+[ext_resource type="Shader" path="res://scenes/FloorGrid.gdshader" id="1_shader"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_shader")
+shader_parameter/ground_color = Color(0, 0, 0, 1)
+shader_parameter/grid_color = Color(1, 1, 1, 1)
+shader_parameter/grid_scale = 50.0
+shader_parameter/line_thickness = 0.02

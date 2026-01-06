@@ -1,0 +1,108 @@
+[gd_scene load_steps=7 format=3 uid="uid://loadingscreen"]
+
+[ext_resource type="Script" path="res://scenes/ui/loading_screen.gd" id="1_script"]
+[ext_resource type="Theme" uid="uid://gametheme123" path="res://resources/GameTheme.tres" id="2_theme"]
+[ext_resource type="Shader" path="res://resources/ScrollingBackground.gdshader" id="3_shader"]
+[ext_resource type="Texture2D" uid="uid://dy45qbbn2f0wu" path="res://assets/Menu BG.webp" id="4_bg"]
+[ext_resource type="Texture2D" uid="uid://loadingicon123" path="res://assets/Loading Icon.webp" id="5_icon"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bg"]
+shader = ExtResource("3_shader")
+shader_parameter/speed = 0.05
+
+[node name="LoadingScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Background" type="TextureRect" parent="."]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_bg")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(1000, 0)
+layout_mode = 2
+theme_override_constants/separation = 60
+
+[node name="FactPanel" type="PanelContainer" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"PanelContainer"
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/VBoxContainer/FactPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="FactLabel" type="RichTextLabel" parent="CenterContainer/VBoxContainer/FactPanel/MarginContainer"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 28
+bbcode_enabled = true
+text = "[center]Loading interesting facts...[/center]"
+fit_content = true
+
+[node name="LoadingArea" type="VBoxContainer" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/LoadingArea"]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.5)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 32
+text = "LOADING..."
+horizontal_alignment = 1
+
+[node name="Rail" type="Control" parent="CenterContainer/VBoxContainer/LoadingArea"]
+clip_contents = true
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+
+[node name="Track" type="ColorRect" parent="CenterContainer/VBoxContainer/LoadingArea/Rail"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0, 0, 0, 0.2)
+
+[node name="LoadingIcon" type="TextureRect" parent="CenterContainer/VBoxContainer/LoadingArea/Rail"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -75.0
+offset_right = 300.0
+offset_bottom = 75.0
+grow_vertical = 2
+texture = ExtResource("5_icon")
+expand_mode = 1
+stretch_mode = 5
